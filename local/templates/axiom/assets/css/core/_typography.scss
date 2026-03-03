@@ -1,0 +1,460 @@
+// ===================================
+// Axiom BX Theme - Typography
+// ===================================
+
+// ================================
+// Font Families
+// ================================
+
+:root {
+  // Base font
+  --ax-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  
+  // Heading font (same as base by default)
+  --ax-font-family-heading: var(--ax-font-family-base);
+  
+  // Monospace font
+  --ax-font-family-mono: 'Fira Code', 'Consolas', 'Monaco', 'Andale Mono', 'Ubuntu Mono', monospace;
+  
+  // Font weights
+  --ax-font-weight-light: 300;
+  --ax-font-weight-normal: 400;
+  --ax-font-weight-medium: 500;
+  --ax-font-weight-semibold: 600;
+  --ax-font-weight-bold: 700;
+  --ax-font-weight-extrabold: 800;
+  
+  // Line heights
+  --ax-line-height-none: 1;
+  --ax-line-height-tight: 1.25;
+  --ax-line-height-snug: 1.375;
+  --ax-line-height-normal: 1.5;
+  --ax-line-height-relaxed: 1.625;
+  --ax-line-height-loose: 2;
+  
+  // Font sizes (modular scale 1.25)
+  --ax-font-size-xs: 0.75rem;      // 12px
+  --ax-font-size-sm: 0.875rem;     // 14px
+  --ax-font-size-base: 1rem;       // 16px
+  --ax-font-size-lg: 1.125rem;     // 18px
+  --ax-font-size-xl: 1.25rem;      // 20px
+  --ax-font-size-2xl: 1.5rem;      // 24px
+  --ax-font-size-3xl: 1.875rem;    // 30px
+  --ax-font-size-4xl: 2.25rem;     // 36px
+  --ax-font-size-5xl: 3rem;        // 48px
+  --ax-font-size-6xl: 3.75rem;     // 60px
+  
+  // Letter spacing
+  --ax-letter-spacing-tighter: -0.05em;
+  --ax-letter-spacing-tight: -0.025em;
+  --ax-letter-spacing-normal: 0;
+  --ax-letter-spacing-wide: 0.025em;
+  --ax-letter-spacing-wider: 0.05em;
+  --ax-letter-spacing-widest: 0.1em;
+}
+
+// ================================
+// Base Typography
+// ================================
+
+body {
+  font-family: var(--ax-font-family-base);
+  font-size: var(--ax-font-size-base);
+  font-weight: var(--ax-font-weight-normal);
+  line-height: var(--ax-line-height-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// ================================
+// Headings
+// ================================
+
+.h1, h1 {
+  font-size: var(--ax-font-size-4xl);
+  font-weight: var(--ax-font-weight-bold);
+  line-height: var(--ax-line-height-tight);
+  letter-spacing: var(--ax-letter-spacing-tight);
+  
+  @include mq('sm') {
+    font-size: var(--ax-font-size-5xl);
+  }
+}
+
+.h2, h2 {
+  font-size: var(--ax-font-size-3xl);
+  font-weight: var(--ax-font-weight-bold);
+  line-height: var(--ax-line-height-tight);
+  
+  @include mq('sm') {
+    font-size: var(--ax-font-size-4xl);
+  }
+}
+
+.h3, h3 {
+  font-size: var(--ax-font-size-2xl);
+  font-weight: var(--ax-font-weight-bold);
+  line-height: var(--ax-line-height-tight);
+  
+  @include mq('sm') {
+    font-size: var(--ax-font-size-3xl);
+  }
+}
+
+.h4, h4 {
+  font-size: var(--ax-font-size-xl);
+  font-weight: var(--ax-font-weight-semibold);
+  line-height: var(--ax-line-height-tight);
+  
+  @include mq('sm') {
+    font-size: var(--ax-font-size-2xl);
+  }
+}
+
+.h5, h5 {
+  font-size: var(--ax-font-size-lg);
+  font-weight: var(--ax-font-weight-semibold);
+  line-height: var(--ax-line-height-normal);
+}
+
+.h6, h6 {
+  font-size: var(--ax-font-size-base);
+  font-weight: var(--ax-font-weight-semibold);
+  line-height: var(--ax-line-height-normal);
+}
+
+// ================================
+// Display Headings
+// ================================
+
+.display-1 {
+  font-size: var(--ax-font-size-6xl);
+  font-weight: var(--ax-font-weight-extrabold);
+  line-height: var(--ax-line-height-none);
+  letter-spacing: var(--ax-letter-spacing-tighter);
+  
+  @include mq('md') {
+    font-size: 4.5rem;
+  }
+}
+
+.display-2 {
+  font-size: var(--ax-font-size-5xl);
+  font-weight: var(--ax-font-weight-extrabold);
+  line-height: var(--ax-line-height-none);
+  letter-spacing: var(--ax-letter-spacing-tight);
+  
+  @include mq('md') {
+    font-size: 3.75rem;
+  }
+}
+
+.display-3 {
+  font-size: var(--ax-font-size-4xl);
+  font-weight: var(--ax-font-weight-bold);
+  line-height: var(--ax-line-height-tight);
+  
+  @include mq('md') {
+    font-size: 3rem;
+  }
+}
+
+// ================================
+// Lead Text
+// ================================
+
+.lead {
+  font-size: var(--ax-font-size-xl);
+  font-weight: var(--ax-font-weight-light);
+  line-height: var(--ax-line-height-relaxed);
+  color: var(--ax-text-secondary);
+}
+
+// ================================
+// Small Text
+// ================================
+
+.small,
+small {
+  font-size: var(--ax-font-size-sm);
+  font-weight: var(--ax-font-weight-normal);
+}
+
+.text-xs {
+  font-size: var(--ax-font-size-xs);
+}
+
+.text-sm {
+  font-size: var(--ax-font-size-sm);
+}
+
+.text-base {
+  font-size: var(--ax-font-size-base);
+}
+
+.text-lg {
+  font-size: var(--ax-font-size-lg);
+}
+
+.text-xl {
+  font-size: var(--ax-font-size-xl);
+}
+
+// ================================
+// Text Utilities
+// ================================
+
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-justify {
+  text-align: justify;
+}
+
+.text-uppercase {
+  text-transform: uppercase;
+  letter-spacing: var(--ax-letter-spacing-wide);
+}
+
+.text-lowercase {
+  text-transform: lowercase;
+}
+
+.text-capitalize {
+  text-transform: capitalize;
+}
+
+.text-nowrap {
+  white-space: nowrap;
+}
+
+.text-wrap {
+  white-space: normal;
+}
+
+// ================================
+// Font Weight Utilities
+// ================================
+
+.font-light {
+  font-weight: var(--ax-font-weight-light);
+}
+
+.font-normal {
+  font-weight: var(--ax-font-weight-normal);
+}
+
+.font-medium {
+  font-weight: var(--ax-font-weight-medium);
+}
+
+.font-semibold {
+  font-weight: var(--ax-font-weight-semibold);
+}
+
+.font-bold {
+  font-weight: var(--ax-font-weight-bold);
+}
+
+.font-extrabold {
+  font-weight: var(--ax-font-weight-extrabold);
+}
+
+// ================================
+// Line Height Utilities
+// ================================
+
+.leading-none {
+  line-height: var(--ax-line-height-none);
+}
+
+.leading-tight {
+  line-height: var(--ax-line-height-tight);
+}
+
+.leading-normal {
+  line-height: var(--ax-line-height-normal);
+}
+
+.leading-relaxed {
+  line-height: var(--ax-line-height-relaxed);
+}
+
+.leading-loose {
+  line-height: var(--ax-line-height-loose);
+}
+
+// ================================
+// Letter Spacing Utilities
+// ================================
+
+.tracking-tighter {
+  letter-spacing: var(--ax-letter-spacing-tighter);
+}
+
+.tracking-tight {
+  letter-spacing: var(--ax-letter-spacing-tight);
+}
+
+.tracking-normal {
+  letter-spacing: var(--ax-letter-spacing-normal);
+}
+
+.tracking-wide {
+  letter-spacing: var(--ax-letter-spacing-wide);
+}
+
+.tracking-wider {
+  letter-spacing: var(--ax-letter-spacing-wider);
+}
+
+.tracking-widest {
+  letter-spacing: var(--ax-letter-spacing-widest);
+}
+
+// ================================
+// Text Colors
+// ================================
+
+.text-primary {
+  color: var(--ax-text-primary);
+}
+
+.text-secondary {
+  color: var(--ax-text-secondary);
+}
+
+.text-tertiary {
+  color: var(--ax-text-tertiary);
+}
+
+.text-muted {
+  color: var(--ax-text-tertiary);
+}
+
+.text-inverse {
+  color: var(--ax-text-inverse);
+}
+
+.text-link {
+  color: var(--ax-link-color);
+  
+  &:hover {
+    color: var(--ax-link-hover);
+  }
+}
+
+// Semantic text colors
+.text-success {
+  color: var(--ax-color-success);
+}
+
+.text-warning {
+  color: var(--ax-color-warning);
+}
+
+.text-error {
+  color: var(--ax-color-error);
+}
+
+.text-info {
+  color: var(--ax-color-info);
+}
+
+// ================================
+// Text Truncation
+// ================================
+
+.truncate {
+  @include truncate;
+}
+
+.line-clamp-2 {
+  @include line-clamp(2);
+}
+
+.line-clamp-3 {
+  @include line-clamp(3);
+}
+
+.line-clamp-4 {
+  @include line-clamp(4);
+}
+
+// ================================
+// Lists
+// ================================
+
+.list-none {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.list-disc {
+  list-style-type: disc;
+}
+
+.list-decimal {
+  list-style-type: decimal;
+}
+
+// Inline list
+.list-inline {
+  list-style-type: none;
+  padding-left: 0;
+  
+  > li {
+    display: inline-block;
+    margin-right: 1rem;
+    
+    &:last-child {
+      margin-right: 0;
+    }
+  }
+}
+
+// ================================
+// Links
+// ================================
+
+.link {
+  color: var(--ax-link-color);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  
+  &:hover {
+    color: var(--ax-link-hover);
+    text-decoration: underline;
+  }
+  
+  &:focus {
+    outline: 2px solid var(--ax-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.link-underline {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+.link-inverse {
+  color: var(--ax-text-inverse);
+  
+  &:hover {
+    color: var(--ax-color-primary-light);
+  }
+}

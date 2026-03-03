@@ -1,0 +1,93 @@
+{# ===================================
+   Axiom BX Theme - Base Template
+   =================================== #}
+
+<!DOCTYPE html>
+<html lang="{{ lang|default('ru') }}" class="no-js">
+<head>
+    {# Meta #}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    {# Title #}
+    <title>{% block title %}{{ siteName|default('Website') }}{% endblock %}</title>
+    
+    {# Meta tags #}
+    {% block meta %}
+        <meta name="description" content="{{ pageDescription|default(siteDescription|default('')) }}">
+        <meta name="keywords" content="{{ pageKeywords|default('') }}">
+    {% endblock %}
+    
+    {# Favicon #}
+    {% block favicon %}
+        <link rel="icon" href="{{ template_path('images/favicon/favicon.ico') }}" sizes="any">
+        <link rel="icon" href="{{ template_path('images/favicon/favicon.svg') }}" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="{{ template_path('images/favicon/apple-touch-icon.png') }}">
+        <link rel="manifest" href="{{ template_path('images/favicon/manifest.json') }}">
+    {% endblock %}
+    
+    {# Fonts #}
+    {% block fonts %}
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    {% endblock %}
+    
+    {# Styles #}
+    {% block styles %}
+        <link rel="stylesheet" href="{{ asset_path('css/theme.css') }}">
+    {% endblock %}
+    
+    {# Additional head #}
+    {% block head %}{% endblock %}
+    
+    {# Bitrix head #}
+    {% block bitrix_head %}
+        {{ bitrix_component('bitrix:main.site-terms', '', {'template': 'axiom'}) }}
+    {% endblock %}
+</head>
+
+<body class="{% block body_class %}ax-body{% endblock %}" data-theme="{{ theme|default('light') }}">
+    {# Skip link #}
+    <a href="#main-content" class="ax-skip-link">Skip to main content</a>
+    
+    {# Header #}
+    {% block header %}
+        {% include 'includes/_header.twig' %}
+    {% endblock %}
+    
+    {# Main content #}
+    <main id="main-content" class="ax-main {% block main_class %}{% endblock %}">
+        {% block breadcrumbs %}
+            {% include 'includes/_breadcrumbs.twig' %}
+        {% endblock %}
+        
+        <div class="ax-container">
+            {% block content_wrapper %}
+                {% block content %}{% endblock %}
+            {% endblock %}
+        </div>
+    </main>
+    
+    {# Footer #}
+    {% block footer %}
+        {% include 'includes/_footer.twig' %}
+    {% endblock %}
+    
+    {# Scripts #}
+    {% block scripts %}
+        <script src="{{ asset_path('js/theme.js') }}" defer></script>
+    {% endblock %}
+    
+    {# Additional scripts #}
+    {% block scripts_footer %}{% endblock %}
+    
+    {# Bitrix panel #}
+    {% block bitrix_panel %}
+        {% if isAdmin %}
+            <div id="bitrix-panel"></div>
+        {% endif %}
+    {% endblock %}
+</body>
+</html>

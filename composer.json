@@ -1,0 +1,26 @@
+{
+  "name": "axiom/bx-theme",
+  "description": "Universal customizable theme for 1C-Bitrix with Twig and PHP support",
+  "type": "project",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Axiom Team",
+      "email": "team@axiom.dev"
+    }
+  ],
+  "require": {
+    "php": ">=7.4",
+    "twig/twig": "^3.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Axiom\\Theme\\": "lib/"
+    }
+  },
+  "config": {
+    "sort-packages": true
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}

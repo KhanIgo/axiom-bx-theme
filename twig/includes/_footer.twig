@@ -1,0 +1,123 @@
+{# ===================================
+   Axiom BX Theme - Footer Include
+   =================================== #}
+
+<footer class="ax-footer" data-footer>
+    <div class="ax-container">
+        {# Main footer content #}
+        <div class="ax-footer__main">
+            <div class="ax-grid ax-grid--cols-4 ax-grid--gap-8">
+                {# Company info #}
+                {% block footer_company %}
+                    <div class="ax-footer__column">
+                        <div class="ax-footer__logo">
+                            {% if themeSettings.logo %}
+                                <img src="{{ themeSettings.logo }}" alt="{{ siteName|default('Logo') }}" width="150" height="40">
+                            {% else %}
+                                <span class="ax-footer__logo-text">{{ siteName|default('Website') }}</span>
+                            {% endif %}
+                        </div>
+                        <p class="ax-footer__description">
+                            {{ footerDescription|default(siteDescription|default('')) }}
+                        </p>
+                        {% block footer_social %}
+                            {% include 'includes/_social.twig' %}
+                        {% endblock %}
+                    </div>
+                {% endblock %}
+                
+                {# Navigation #}
+                {% block footer_nav %}
+                    <div class="ax-footer__column">
+                        <h4 class="ax-footer__title">Navigation</h4>
+                        <ul class="ax-footer__list">
+                            <li><a href="/" class="ax-footer__link">Home</a></li>
+                            <li><a href="/about/" class="ax-footer__link">About</a></li>
+                            <li><a href="/services/" class="ax-footer__link">Services</a></li>
+                            <li><a href="/contacts/" class="ax-footer__link">Contacts</a></li>
+                        </ul>
+                    </div>
+                {% endblock %}
+                
+                {# Services #}
+                {% block footer_services %}
+                    <div class="ax-footer__column">
+                        <h4 class="ax-footer__title">Services</h4>
+                        <ul class="ax-footer__list">
+                            <li><a href="/catalog/" class="ax-footer__link">Catalog</a></li>
+                            <li><a href="/news/" class="ax-footer__link">News</a></li>
+                            <li><a href="/faq/" class="ax-footer__link">FAQ</a></li>
+                            <li><a href="/support/" class="ax-footer__link">Support</a></li>
+                        </ul>
+                    </div>
+                {% endblock %}
+                
+                {# Contacts #}
+                {% block footer_contacts %}
+                    <div class="ax-footer__column">
+                        <h4 class="ax-footer__title">Contacts</h4>
+                        <ul class="ax-footer__list ax-footer__contacts">
+                            {% if themeSettings.phone %}
+                                <li>
+                                    <a href="tel:{{ themeSettings.phone|replace({'(': '', ')': '', '-': '', ' ': ''}) }}" class="ax-footer__link">
+                                        {{ themeSettings.phone }}
+                                    </a>
+                                </li>
+                            {% endif %}
+                            {% if themeSettings.email %}
+                                <li>
+                                    <a href="mailto:{{ themeSettings.email }}" class="ax-footer__link">
+                                        {{ themeSettings.email }}
+                                    </a>
+                                </li>
+                            {% endif %}
+                            {% if themeSettings.address %}
+                                <li>{{ themeSettings.address }}</li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                {% endblock %}
+            </div>
+        </div>
+        
+        {# Newsletter #}
+        {% if showNewsletter|default(false) %}
+            <div class="ax-footer__newsletter">
+                <h4 class="ax-footer__title">Subscribe to our newsletter</h4>
+                <form class="ax-footer__form ax-form" action="/subscribe/" method="post">
+                    <div class="ax-form__row">
+                        <input type="email" name="EMAIL" class="ax-form__input" placeholder="Your email" required>
+                        <button type="submit" class="ax-btn ax-btn--primary">Subscribe</button>
+                    </div>
+                </form>
+            </div>
+        {% endif %}
+        
+        {# Bottom bar #}
+        <div class="ax-footer__bottom">
+            <div class="ax-footer__bottom-inner">
+                {# Copyright #}
+                {% block footer_copyright %}
+                    <p class="ax-footer__copyright">
+                        &copy; {{ current_year() }} {{ copyrightText|default(siteName|default('Website')) }}. All rights reserved.
+                    </p>
+                {% endblock %}
+                
+                {# Legal links #}
+                {% block footer_legal %}
+                    <div class="ax-footer__legal">
+                        <a href="/privacy/" class="ax-footer__link">Privacy Policy</a>
+                        <a href="/terms/" class="ax-footer__link">Terms of Service</a>
+                    </div>
+                {% endblock %}
+                
+                {# Counters #}
+                {% block footer_counters %}
+                    <div class="ax-footer__counters">
+                        {# Yandex.Metrika, Google Analytics, etc. #}
+                    </div>
+                {% endblock %}
+            </div>
+        </div>
+    </div>
+</footer>

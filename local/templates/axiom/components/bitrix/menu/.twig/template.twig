@@ -1,0 +1,41 @@
+{#
+    Axiom Menu Component - Twig Template
+#}
+
+<nav class="ax-menu ax-menu--{{ menuType|default('horizontal') }}" aria-label="{{ menuTitle|default('Main navigation') }}">
+    <ul class="ax-menu__list">
+        {% for item in menuItems %}
+            {% set hasChildren = item.children is defined and item.children|length > 0 %}
+            
+            <li class="ax-menu__item{{ item.selected ? ' ax-menu__item--active' }}{{ hasChildren ? ' ax-menu__item--has-children' }}">
+                <a href="{{ item.link }}" class="ax-menu__link"
+                   {% if item.target is defined %}target="{{ item.target }}"{% endif %}
+                   {% if item.selected %}aria-current="page"{% endif %}>
+                    {% if item.icon is defined and item.icon %}
+                        <span class="ax-menu__icon">{{ item.icon|raw }}</span>
+                    {% endif %}
+                    
+                    <span class="ax-menu__text">{{ item.text }}</span>
+                    
+                    {% if hasChildren %}
+                        <span class="ax-menu__arrow" aria-hidden="true"></span>
+                    {% endif %}
+                </a>
+                
+                {% if hasChildren %}
+                    <ul class="ax-menu__submenu">
+                        {% for child in item.children %}
+                            <li class="ax-menu__submenu-item{{ child.selected ? ' ax-menu__submenu-item--active' }}">
+                                <a href="{{ child.link }}" class="ax-menu__submenu-link"
+                                   {% if child.target is defined %}target="{{ child.target }}"{% endif %}
+                                   {% if child.selected %}aria-current="page"{% endif %}>
+                                    {{ child.text }}
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+</nav>

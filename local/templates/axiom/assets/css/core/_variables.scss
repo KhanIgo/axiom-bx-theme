@@ -1,0 +1,120 @@
+// ===================================
+// Axiom BX Theme - CSS Variables
+// Design System Configuration
+// ===================================
+
+:root {
+  // ================================
+  // Color Palette
+  // ================================
+  
+  // Primary colors
+  --ax-color-primary: #3b82f6;
+  --ax-color-primary-hover: #2563eb;
+  --ax-color-primary-active: #1d4ed8;
+  --ax-color-primary-light: #93c5fd;
+  --ax-color-primary-dark: #1e40af;
+  
+  // Secondary colors
+  --ax-color-secondary: #64748b;
+  --ax-color-secondary-hover: #475569;
+  --ax-color-secondary-light: #cbd5e1;
+  
+  // Accent colors
+  --ax-color-accent: #f59e0b;
+  --ax-color-accent-hover: #d97706;
+  
+  // Semantic colors
+  --ax-color-success: #22c55e;
+  --ax-color-success-hover: #16a34a;
+  --ax-color-warning: #f59e0b;
+  --ax-color-warning-hover: #d97706;
+  --ax-color-error: #ef4444;
+  --ax-color-error-hover: #dc2626;
+  --ax-color-info: #3b82f6;
+  --ax-color-info-hover: #2563eb;
+  
+  // Neutral colors (Gray scale)
+  --ax-color-white: #ffffff;
+  --ax-color-black: #000000;
+  
+  --ax-color-gray-50: #f9fafb;
+  --ax-color-gray-100: #f3f4f6;
+  --ax-color-gray-200: #e5e7eb;
+  --ax-color-gray-300: #d1d5db;
+  --ax-color-gray-400: #9ca3af;
+  --ax-color-gray-500: #6b7280;
+  --ax-color-gray-600: #4b5563;
+  --ax-color-gray-700: #374151;
+  --ax-color-gray-800: #1f2937;
+  --ax-color-gray-900: #111827;
+  
+  // ================================
+  // Background Colors
+  // ================================
+  
+  --ax-bg-primary: var(--ax-color-white);
+  --ax-bg-secondary: var(--ax-color-gray-50);
+  --ax-bg-tertiary: var(--ax-color-gray-100);
+  --ax-bg-inverse: var(--ax-color-gray-900);
+  
+  // Surface colors
+  --ax-bg-surface: var(--ax-color-white);
+  --ax-bg-surface-raised: var(--ax-color-white);
+  --ax-bg-surface-overlay: rgba(0, 0, 0, 0.5);
+  
+  // ================================
+  // Text Colors
+  // ================================
+  
+  --ax-text-primary: var(--ax-color-gray-900);
+  --ax-text-secondary: var(--ax-color-gray-600);
+  --ax-text-tertiary: var(--ax-color-gray-400);
+  --ax-text-inverse: var(--ax-color-white);
+  --ax-text-disabled: var(--ax-color-gray-400);
+  
+  // Link colors
+  --ax-link-color: var(--ax-color-primary);
+  --ax-link-hover: var(--ax-color-primary-hover);
+  --ax-link-visited: #7c3aed;
+  
+  // ================================
+  // Border Colors
+  // ================================
+  
+  --ax-border-color: var(--ax-color-gray-200);
+  --ax-border-color-hover: var(--ax-color-gray-300);
+  --ax-border-color-focus: var(--ax-color-primary);
+  --ax-border-color-error: var(--ax-color-error);
+  --ax-border-color-success: var(--ax-color-success);
+  
+  // ================================
+  // Dark Theme
+  // ================================
+}
+
+[data-theme="dark"] {
+  // Background colors
+  --ax-bg-primary: var(--ax-color-gray-900);
+  --ax-bg-secondary: var(--ax-color-gray-800);
+  --ax-bg-tertiary: var(--ax-color-gray-700);
+  --ax-bg-inverse: var(--ax-color-white);
+  
+  --ax-bg-surface: var(--ax-color-gray-800);
+  --ax-bg-surface-raised: var(--ax-color-gray-700);
+  
+  // Text colors
+  --ax-text-primary: var(--ax-color-gray-100);
+  --ax-text-secondary: var(--ax-color-gray-300);
+  --ax-text-tertiary: var(--ax-color-gray-500);
+  --ax-text-inverse: var(--ax-color-gray-900);
+  
+  // Border colors
+  --ax-border-color: var(--ax-color-gray-700);
+  --ax-border-color-hover: var(--ax-color-gray-600);
+  
+  // Primary color adjustment for dark mode
+  --ax-color-primary: #60a5fa;
+  --ax-color-primary-hover: #3b82f6;
+  --ax-color-primary-light: #93c5fd;
+}

@@ -1,0 +1,18 @@
+// ===================================
+// Axiom BX Theme - Main Stylesheet
+// ===================================
+
+// Core
+@import './core/variables.scss';
+@import './core/mixins.scss';
+@import './core/reset.scss';
+@import './core/typography.scss';
+@import './core/grid.scss';
+
+// Components
+@import './components/base.scss';
+
+// Pages (optional, project-specific)
+// @import './pages/home.scss';
+// @import './pages/catalog.scss';
+// @import './pages/contact.scss';

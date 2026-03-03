@@ -1,0 +1,243 @@
+{# ===================================
+   Axiom BX Theme - Form Macros
+   =================================== #}
+
+{# Input field #}
+{% macro input(name, value = '', type = 'text', label = null, options = {}) %}
+    {% set classes = ['ax-form__input'] %}
+    {% if options.class is defined %}
+        {% set classes = classes|merge([options.class]) %}
+    {% endif %}
+    {% if options.error is defined and options.error %}
+        {% set classes = classes|merge(['ax-form__input--error']) %}
+    {% endif %}
+    
+    <div class="ax-form__group{{ options.groupClass is defined ? ' ' ~ options.groupClass }}">
+        {% if label %}
+            <label for="{{ name }}" class="ax-form__label{{ options.required is defined and options.required ? ' ax-form__label--required' }}">
+                {{ label }}
+            </label>
+        {% endif %}
+        
+        <input 
+            type="{{ type }}" 
+            id="{{ name }}" 
+            name="{{ name }}" 
+            value="{{ value }}"
+            class="{{ classes|join(' ') }}"
+            {% if options.placeholder is defined %}placeholder="{{ options.placeholder }}"{% endif %}
+            {% if options.required is defined and options.required %}required{% endif %}
+            {% if options.disabled is defined and options.disabled %}disabled{% endif %}
+            {% if options.readonly is defined and options.readonly %}readonly{% endif %}
+            {% if options.autocomplete is defined %}autocomplete="{{ options.autocomplete }}"{% endif %}
+            {% if options.pattern is defined %}pattern="{{ options.pattern }}"{% endif %}
+            {% if options.maxlength is defined %}maxlength="{{ options.maxlength }}"{% endif %}
+            {% if options.min is defined %}min="{{ options.min }}"{% endif %}
+            {% if options.max is defined %}max="{{ options.max }}"{% endif %}
+            {% if options.step is defined %}step="{{ options.step }}"{% endif %}
+        >
+        
+        {% if options.help is defined %}
+            <span class="ax-form__help">{{ options.help }}</span>
+        {% endif %}
+        
+        {% if options.error is defined and options.error %}
+            <span class="ax-form__error">{{ options.error }}</span>
+        {% endif %}
+    </div>
+{% endmacro %}
+
+{# Textarea #}
+{% macro textarea(name, value = '', label = null, options = {}) %}
+    {% set classes = ['ax-form__textarea'] %}
+    {% if options.class is defined %}
+        {% set classes = classes|merge([options.class]) %}
+    {% endif %}
+    
+    <div class="ax-form__group{{ options.groupClass is defined ? ' ' ~ options.groupClass }}">
+        {% if label %}
+            <label for="{{ name }}" class="ax-form__label{{ options.required is defined and options.required ? ' ax-form__label--required' }}">
+                {{ label }}
+            </label>
+        {% endif %}
+        
+        <textarea 
+            id="{{ name }}" 
+            name="{{ name }}" 
+            class="{{ classes|join(' ') }}"
+            {% if options.placeholder is defined %}placeholder="{{ options.placeholder }}"{% endif %}
+            {% if options.rows is defined %}rows="{{ options.rows }}"{% endif %}
+            {% if options.cols is defined %}cols="{{ options.cols }}"{% endif %}
+            {% if options.required is defined and options.required %}required{% endif %}
+            {% if options.disabled is defined and options.disabled %}disabled{% endif %}
+            {% if options.readonly is defined and options.readonly %}readonly{% endif %}
+            {% if options.maxlength is defined %}maxlength="{{ options.maxlength }}"{% endif %}
+        >{{ value }}</textarea>
+        
+        {% if options.help is defined %}
+            <span class="ax-form__help">{{ options.help }}</span>
+        {% endif %}
+    </div>
+{% endmacro %}
+
+{# Select #}
+{% macro select(name, options = {}, selected = null, label = null, fieldOptions = {}) %}
+    {% set classes = ['ax-form__select'] %}
+    {% if fieldOptions.class is defined %}
+        {% set classes = classes|merge([fieldOptions.class]) %}
+    {% endif %}
+    
+    <div class="ax-form__group{{ fieldOptions.groupClass is defined ? ' ' ~ fieldOptions.groupClass }}">
+        {% if label %}
+            <label for="{{ name }}" class="ax-form__label{{ fieldOptions.required is defined and fieldOptions.required ? ' ax-form__label--required' }}">
+                {{ label }}
+            </label>
+        {% endif %}
+        
+        <select 
+            id="{{ name }}" 
+            name="{{ name }}" 
+            class="{{ classes|join(' ') }}"
+            {% if fieldOptions.required is defined and fieldOptions.required %}required{% endif %}
+            {% if fieldOptions.disabled is defined and fieldOptions.disabled %}disabled{% endif %}
+            {% if fieldOptions.multiple is defined and fieldOptions.multiple %}multiple{% endif %}
+        >
+            {% if fieldOptions.placeholder is defined %}
+                <option value="">{{ fieldOptions.placeholder }}</option>
+            {% endif %}
+            
+            {% for value, label in options %}
+                <option value="{{ value }}"{{ selected == value ? ' selected' }}>
+                    {{ label }}
+                </option>
+            {% endfor %}
+        </select>
+        
+        {% if fieldOptions.help is defined %}
+            <span class="ax-form__help">{{ fieldOptions.help }}</span>
+        {% endif %}
+    </div>
+{% endmacro %}
+
+{# Checkbox #}
+{% macro checkbox(name, value = '1', checked = false, label = null, options = {}) %}
+    {% set classes = ['ax-form__checkbox'] %}
+    {% if options.class is defined %}
+        {% set classes = classes|merge([options.class]) %}
+    {% endif %}
+    
+    <div class="{{ classes|join(' ') }}{{ options.groupClass is defined ? ' ' ~ options.groupClass }}">
+        <input 
+            type="checkbox" 
+            id="{{ name }}" 
+            name="{{ name }}" 
+            value="{{ value }}"
+            {{ checked ? 'checked' }}
+            {% if options.disabled is defined and options.disabled %}disabled{% endif %}
+        >
+        
+        {% if label %}
+            <label for="{{ name }}" class="ax-form__label--inline">
+                {{ label }}
+            </label>
+        {% endif %}
+    </div>
+{% endmacro %}
+
+{# Radio #}
+{% macro radio(name, value, checked = false, label = null, options = {}) %}
+    {% set classes = ['ax-form__radio'] %}
+    {% if options.class is defined %}
+        {% set classes = classes|merge([options.class]) %}
+    {% endif %}
+    
+    <div class="{{ classes|join(' ') }}{{ options.groupClass is defined ? ' ' ~ options.groupClass }}">
+        <input 
+            type="radio" 
+            id="{{ name }}-{{ value }}" 
+            name="{{ name }}" 
+            value="{{ value }}"
+            {{ checked ? 'checked' }}
+            {% if options.disabled is defined and options.disabled %}disabled{% endif %}
+        >
+        
+        {% if label %}
+            <label for="{{ name }}-{{ value }}" class="ax-form__label--inline">
+                {{ label }}
+            </label>
+        {% endif %}
+    </div>
+{% endmacro %}
+
+{# Radio group #}
+{% macro radioGroup(name, options = {}, selected = null, label = null, fieldOptions = {}) %}
+    <div class="ax-form__group{{ fieldOptions.groupClass is defined ? ' ' ~ fieldOptions.groupClass }}">
+        {% if label %}
+            <span class="ax-form__label">{{ label }}</span>
+        {% endif %}
+        
+        <div class="ax-form__radio-group">
+            {% for value, optionLabel in options %}
+                {{ _self.radio(name, value, selected == value, optionLabel, {groupClass: 'ax-form__radio-item'}) }}
+            {% endfor %}
+        </div>
+        
+        {% if fieldOptions.help is defined %}
+            <span class="ax-form__help">{{ fieldOptions.help }}</span>
+        {% endif %}
+    </div>
+{% endmacro %}
+
+{# Button #}
+{% macro button(text, type = 'button', options = {}) %}
+    {% set classes = ['ax-btn'] %}
+    
+    {% if options.variant is defined %}
+        {% set classes = classes|merge(['ax-btn--' ~ options.variant]) %}
+    {% else %}
+        {% set classes = classes|merge(['ax-btn--primary']) %}
+    {% endif %}
+    
+    {% if options.size is defined %}
+        {% set classes = classes|merge(['ax-btn--' ~ options.size]) %}
+    {% endif %}
+    
+    {% if options.block is defined and options.block %}
+        {% set classes = classes|merge(['ax-btn--block']) %}
+    {% endif %}
+    
+    {% if options.class is defined %}
+        {% set classes = classes|merge([options.class]) %}
+    {% endif %}
+    
+    <button 
+        type="{{ type }}" 
+        class="{{ classes|join(' ') }}"
+        {% if options.disabled is defined and options.disabled %}disabled{% endif %}
+        {% if options.name is defined %}name="{{ options.name }}"{% endif %}
+        {% if options.value is defined %}value="{{ options.value }}"{% endif %}
+    >
+        {% if options.icon is defined %}
+            <span class="ax-btn__icon">{{ options.icon|raw }}</span>
+        {% endif %}
+        
+        {% if options.loading is defined and options.loading %}
+            <span class="ax-btn__text ax-visually-hidden">{{ text }}</span>
+            <span class="ax-spinner"></span>
+        {% else %}
+            <span class="ax-btn__text">{{ text }}</span>
+        {% endif %}
+    </button>
+{% endmacro %}
+
+{# Submit button #}
+{% macro submit(text, options = {}) %}
+    {{ _self.button(text, 'submit', options) }}
+{% endmacro %}
+
+{# Form row #}
+{% macro row(content, options = {}) %}
+    <div class="ax-form__row{{ options.class is defined ? ' ' ~ options.class }}">
+        {{ content }}
+    </div>
+{% endmacro %}

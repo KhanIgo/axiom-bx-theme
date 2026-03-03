@@ -1,0 +1,338 @@
+{# ===================================
+   Axiom BX Theme - Content Macros
+   =================================== #}
+
+{# Image with lazy loading #}
+{% macro image(src, alt = '', options = {}) %}
+    {% set classes = ['ax-image'] %}
+    {% if options.class is defined %}
+        {% set classes = classes|merge([options.class]) %}
+    {% endif %}
+    {% if options.lazy is defined and options.lazy %}
+        {% set classes = classes|merge(['ax-lazy']) %}
+    {% endif %}
+    
+    <figure class="{{ classes|join(' ') }}">
+        {% if options.lazy is defined and options.lazy %}
+            <img 
+                data-src="{{ src }}" 
+                alt="{{ alt }}"
+                {% if options.width is defined %}width="{{ options.width }}"{% endif %}
+                {% if options.height is defined %}height="{{ options.height }}"{% endif %}
+                {% if options.srcset is defined %}data-srcset="{{ options.srcset }}"{% endif %}
+                {% if options.sizes is defined %}data-sizes="{{ options.sizes }}"{% endif %}
+                class="ax-image__img"
+                loading="lazy"
+            >
+            {% if options.placeholder is defined %}
+                <div class="ax-image__placeholder" style="background-image: url('{{ options.placeholder }}')"></div>
+            {% endif %}
+        {% else %}
+            <img 
+                src="{{ src }}" 
+                alt="{{ alt }}"
+                {% if options.width is defined %}width="{{ options.width }}"{% endif %}
+                {% if options.height is defined %}height="{{ options.height }}"{% endif %}
+                {% if options.srcset is defined %}srcset="{{ options.srcset }}"{% endif %}
+                {% if options.sizes is defined %}sizes="{{ options.sizes }}"{% endif %}
+                class="ax-image__img"
+                {% if options.loading is defined %}loading="{{ options.loading }}"{% endif %}
+            >
+        {% endif %}
+        
+        {% if options.caption is defined %}
+            <figcaption class="ax-image__caption">{{ options.caption }}</figcaption>
+        {% endif %}
+    </figure>
+{% endmacro %}
+
+{# Video #}
+{% macro video(src, poster = '', options = {}) %}
+    {% set classes = ['ax-video'] %}
+    {% if options.class is defined %}
+        {% set classes = classes|merge([options.class]) %}
+    {% endif %}
+    
+    <div class="{{ classes|join(' ') }}">
+        <video 
+            {% if poster %}poster="{{ poster }}"{% endif %}
+            {% if options.controls is defined and not options.controls %}controls{% else %}controls{% endif %}
+            {% if options.autoplay is defined and options.autoplay %}autoplay{% endif %}
+            {% if options.loop is defined and options.loop %}loop{% endif %}
+            {% if options.muted is defined and options.muted %}muted{% endif %}
+            {% if options.playsinline is defined and options.playsinline %}playsinline{% endif %}
+            class="ax-video__player"
+        >
+            {% if src is iterable %}
+                {% for source in src %}
+                    <source src="{{ source.src }}" type="{{ source.type|default('video/mp4') }}">
+                {% endfor %}
+            {% else %}
+                <source src="{{ src }}" type="video/mp4">
+            {% endif %}
+            
+            Your browser does not support the video tag.
+        </video>
+    </div>
+{% endmacro %}
+
+{# YouTube embed #}
+{% macro youtube(videoId, options = {}) %}
+    {% set classes = ['ax-video', 'ax-video--embed'] %}
+    {% if options.class is defined %}
+        {% set classes = classes|merge([options.class]) %}
+    {% endif %}
+    
+    {% set width = options.width is defined ? options.width : 560 %}
+    {% set height = options.height is defined ? options.height : 315 %}
+    {% set autoplay = options.autoplay is defined and options.autoplay ? 1 : 0 %}
+    {% set loop = options.loop is defined and options.loop ? 1 : 0 %}
+    {% set mute = options.muted is defined and options.muted ? 1 : 0 %}
+    
+    <div class="{{ classes|join(' ') }}">
+        <div class="ax-video__wrapper" style="padding-bottom: {{ (height / width * 100)|round }}%">
+            <iframe 
+                src="https://www.youtube.com/embed/{{ videoId }}?autoplay={{ autoplay }}&loop={{ loop }}&mute={{ mute }}"
+                width="{{ width }}"
+                height="{{ height }}"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                loading="lazy"
+            ></iframe>
+        </div>
+    </div>
+{% endmacro %}
+
+{# Card #}
+{% macro card(options = {}) %}
+    {% set classes = ['ax-card'] %}
+    {% if options.class is defined %}
+        {% set classes = classes|merge([options.class]) %}
+    {% endif %}
+    {% if options.hoverable is defined and options.hoverable %}
+        {% set classes = classes|merge(['ax-card--hoverable']) %}
+    {% endif %}
+    {% if options.clickable is defined and options.clickable %}
+        {% set classes = classes|merge(['ax-card--clickable']) %}
+    {% endif %}
+    
+    <article class="{{ classes|join(' ') }}{{ options.link is defined ? ' ax-card--link' }}" {% if options.link is defined %}data-href="{{ options.link }}"{% endif %}>
+        {% if options.image is defined %}
+            <div class="ax-card__image">
+                {{ _self.image(options.image, options.title|default(''), {lazy: true}) }}
+            </div>
+        {% endif %}
+        
+        {% if options.header is defined or options.title is defined %}
+            <div class="ax-card__header">
+                {% if options.header is defined %}
+                    {{ options.header|raw }}
+                {% endif %}
+                
+                {% if options.title is defined %}
+                    <h3 class="ax-card__title">
+                        {% if options.link is defined %}
+                            <a href="{{ options.link }}">{{ options.title }}</a>
+                        {% else %}
+                            {{ options.title }}
+                        {% endif %}
+                    </h3>
+                {% endif %}
+                
+                {% if options.subtitle is defined %}
+                    <p class="ax-card__subtitle">{{ options.subtitle }}</p>
+                {% endif %}
+            </div>
+        {% endif %}
+        
+        {% if options.content is defined %}
+            <div class="ax-card__body">
+                {{ options.content|raw }}
+            </div>
+        {% endif %}
+        
+        {% if options.footer is defined or options.actions is defined %}
+            <div class="ax-card__footer">
+                {% if options.footer is defined %}
+                    {{ options.footer|raw }}
+                {% endif %}
+                
+                {% if options.actions is defined %}
+                    <div class="ax-card__actions">
+                        {% for action in options.actions %}
+                            <a href="{{ action.link }}" class="ax-btn ax-btn--{{ action.variant|default('primary') }}">
+                                {{ action.label }}
+                            </a>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        {% endif %}
+    </article>
+{% endmacro %}
+
+{# News list item #}
+{% macro newsItem(news, options = {}) %}
+    {% set classes = ['ax-news-item'] %}
+    {% if options.class is defined %}
+        {% set classes = classes|merge([options.class]) %}
+    {% endif %}
+    
+    <article class="{{ classes|join(' ') }}">
+        {% if news.previewPicture is defined %}
+            <a href="{{ news.detailPageUrl }}" class="ax-news-item__image">
+                {{ _self.image(news.previewPicture, news.name|default(''), {lazy: true}) }}
+            </a>
+        {% endif %}
+        
+        <div class="ax-news-item__content">
+            <div class="ax-news-item__meta">
+                {% if news.date is defined %}
+                    <time class="ax-news-item__date" datetime="{{ news.date|date('Y-m-d') }}">
+                        {{ news.date|bx_date('d.m.Y') }}
+                    </time>
+                {% endif %}
+                
+                {% if news.author is defined %}
+                    <span class="ax-news-item__author">{{ news.author }}</span>
+                {% endif %}
+            </div>
+            
+            <h3 class="ax-news-item__title">
+                <a href="{{ news.detailPageUrl }}">{{ news.name }}</a>
+            </h3>
+            
+            {% if news.previewText is defined %}
+                <p class="ax-news-item__excerpt">{{ news.previewText|excerpt(150) }}</p>
+            {% endif %}
+            
+            <a href="{{ news.detailPageUrl }}" class="ax-news-item__more">
+                Read more
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </a>
+        </div>
+    </article>
+{% endmacro %}
+
+{# Product card #}
+{% macro product(product, options = {}) %}
+    {% set classes = ['ax-product'] %}
+    {% if options.class is defined %}
+        {% set classes = classes|merge([options.class]) %}
+    {% endif %}
+    
+    <article class="{{ classes|join(' ') }}" data-product-id="{{ product.id|default('') }}">
+        {% if product.images is defined and product.images|length > 0 %}
+            <a href="{{ product.detailPageUrl }}" class="ax-product__image">
+                {{ _self.image(product.images[0].src, product.name|default(''), {lazy: true}) }}
+                
+                {% if product.badge is defined %}
+                    <span class="ax-product__badge ax-product__badge--{{ product.badge.type|default('new') }}">
+                        {{ product.badge.text }}
+                    </span>
+                {% endif %}
+            </a>
+        {% endif %}
+        
+        <div class="ax-product__content">
+            {% if product.category is defined %}
+                <span class="ax-product__category">{{ product.category }}</span>
+            {% endif %}
+            
+            <h3 class="ax-product__title">
+                <a href="{{ product.detailPageUrl }}">{{ product.name }}</a>
+            </h3>
+            
+            {% if product.rating is defined %}
+                <div class="ax-product__rating">
+                    {% for i in 1..5 %}
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="{{ i <= product.rating ? 'currentColor' : 'none' }}" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            
+            <div class="ax-product__price-wrapper">
+                {% if product.priceOld is defined and product.priceOld > product.price %}
+                    <span class="ax-product__price-old">{{ product.priceOld|bx_currency }}</span>
+                {% endif %}
+                <span class="ax-product__price">{{ product.price|bx_currency }}</span>
+            </div>
+            
+            {% if product.availability is defined %}
+                <span class="ax-product__availability ax-product__availability--{{ product.availability ? 'in-stock' : 'out-of-stock' }}">
+                    {{ product.availability ? 'In Stock' : 'Out of Stock' }}
+                </span>
+            {% endif %}
+            
+            <div class="ax-product__actions">
+                <a href="{{ product.detailPageUrl }}" class="ax-btn ax-btn--secondary">
+                    Details
+                </a>
+                {% if product.availability is defined and product.availability %}
+                    <button class="ax-btn ax-btn--primary ax-product__add-to-cart" data-product-id="{{ product.id }}">
+                        Add to Cart
+                    </button>
+                {% endif %}
+            </div>
+        </div>
+    </article>
+{% endmacro %}
+
+{# Alert #}
+{% macro alert(message, type = 'info', options = {}) %}
+    {% set classes = ['ax-alert', 'ax-alert--' ~ type] %}
+    {% if options.class is defined %}
+        {% set classes = classes|merge([options.class]) %}
+    {% endif %}
+    
+    <div class="{{ classes|join(' ') }}" role="alert">
+        <span class="ax-alert__icon">
+            {% if type == 'success' %}
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+            {% elseif type == 'warning' %}
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+            {% elseif type == 'error' %}
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="15" y1="9" x2="9" y2="15"></line>
+                    <line x1="9" y1="9" x2="15" y2="15"></line>
+                </svg>
+            {% else %}
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+            {% endif %}
+        </span>
+        
+        <div class="ax-alert__content">
+            {% if options.title is defined %}
+                <p class="ax-alert__title">{{ options.title }}</p>
+            {% endif %}
+            <p class="ax-alert__message">{{ message }}</p>
+        </div>
+        
+        {% if options.dismissible is defined and options.dismissible %}
+            <button class="ax-alert__close" data-alert-close aria-label="Close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        {% endif %}
+    </div>
+{% endmacro %}

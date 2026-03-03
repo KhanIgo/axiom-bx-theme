@@ -1,0 +1,113 @@
+{# ===================================
+   Axiom BX Theme - Header Include
+   =================================== #}
+
+<header class="ax-header {% if headerTransparent %}ax-header--transparent{% endif %} {% if headerSticky %}ax-header--sticky{% endif %}" data-header>
+    <div class="ax-container">
+        <div class="ax-header__inner">
+            {# Logo #}
+            {% block header_logo %}
+                <a href="/" class="ax-header__logo" aria-label="{{ siteName|default('Home') }}">
+                    {% if themeSettings.logo %}
+                        <img src="{{ themeSettings.logo }}" alt="{{ siteName|default('Logo') }}" width="150" height="40">
+                    {% else %}
+                        <span class="ax-header__logo-text">{{ siteName|default('Website') }}</span>
+                    {% endif %}
+                </a>
+            {% endblock %}
+            
+            {# Navigation #}
+            {% block header_nav %}
+                <nav class="ax-header__nav" aria-label="Main navigation">
+                    {{ bitrix_component('bitrix:menu', 'axiom', {
+                        'ROOT_MENU_TYPE': 'top',
+                        'MENU_CACHE_TYPE': 'A',
+                        'MENU_CACHE_TIME': '3600000',
+                        'MENU_CACHE_USE_GROUPS': 'Y',
+                        'MENU_CACHE_GET_VARS': [],
+                        'MAX_LEVEL': '2',
+                        'USE_EXT': 'Y',
+                        'DELAY': 'N',
+                        'ALLOW_MULTI_SELECT': 'N'
+                    }) }}
+                </nav>
+            {% endblock %}
+            
+            {# Header actions #}
+            {% block header_actions %}
+                <div class="ax-header__actions">
+                    {# Search #}
+                    {% if showSearch|default(true) %}
+                        <div class="ax-header__search">
+                            {{ bitrix_component('bitrix:search.form', 'axiom', {
+                                'PAGE': '/search/'
+                            }) }}
+                        </div>
+                    {% endif %}
+                    
+                    {# Theme toggle #}
+                    <button class="ax-header__theme-toggle ax-btn ax-btn--icon" data-theme-toggle aria-label="Toggle dark mode" aria-pressed="false">
+                        <span class="ax-theme-toggle__icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                            </svg>
+                        </span>
+                    </button>
+                    
+                    {# Phone #}
+                    {% if themeSettings.phone %}
+                        <a href="tel:{{ themeSettings.phone|replace({'(': '', ')': '', '-': '', ' ': ''}) }}" class="ax-header__phone">
+                            {{ themeSettings.phone }}
+                        </a>
+                    {% endif %}
+                    
+                    {# Mobile menu toggle #}
+                    <button class="ax-header__mobile-toggle" data-mobile-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+                        <span class="ax-mobile-menu-toggle__icon">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </span>
+                    </button>
+                </div>
+            {% endblock %}
+        </div>
+    </div>
+</header>
+
+{# Mobile menu #}
+{% block mobile_menu %}
+    <div class="ax-mobile-menu" id="mobile-menu" aria-hidden="true" aria-label="Mobile navigation">
+        <div class="ax-mobile-menu__inner">
+            <nav class="ax-mobile-menu__nav">
+                {{ bitrix_component('bitrix:menu', 'axiom', {
+                    'ROOT_MENU_TYPE': 'top',
+                    'MENU_CACHE_TYPE': 'A',
+                    'MENU_CACHE_TIME': '3600000',
+                    'MAX_LEVEL': '2',
+                    'USE_EXT': 'Y'
+                }) }}
+            </nav>
+            
+            {% if themeSettings.phone or themeSettings.email %}
+                <div class="ax-mobile-menu__contacts">
+                    {% if themeSettings.phone %}
+                        <a href="tel:{{ themeSettings.phone|replace({'(': '', ')': '', '-': '', ' ': ''}) }}" class="ax-mobile-menu__phone">
+                            {{ themeSettings.phone }}
+                        </a>
+                    {% endif %}
+                    {% if themeSettings.email %}
+                        <a href="mailto:{{ themeSettings.email }}" class="ax-mobile-menu__email">
+                            {{ themeSettings.email }}
+                        </a>
+                    {% endif %}
+                </div>
+            {% endif %}
+            
+            {# Social links #}
+            {% block mobile_social %}
+                {% include 'includes/_social.twig' %}
+            {% endblock %}
+        </div>
+    </div>
+{% endblock %}

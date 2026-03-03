@@ -1,0 +1,206 @@
+{# ===================================
+   Axiom BX Theme - Navigation Macros
+   =================================== #}
+
+{# Menu item #}
+{% macro menuItem(item, level = 0, options = {}) %}
+    {% set classes = ['ax-menu__item'] %}
+    {% if item.selected is defined and item.selected %}
+        {% set classes = classes|merge(['ax-menu__item--active']) %}
+    {% endif %}
+    {% if item.children is defined and item.children|length > 0 %}
+        {% set classes = classes|merge(['ax-menu__item--has-children']) %}
+    {% endif %}
+    
+    <li class="{{ classes|join(' ') }}" data-menu-level="{{ level }}">
+        <a href="{{ item.link }}" class="ax-menu__link" {% if item.target is defined %}target="{{ item.target }}"{% endif %}>
+            {% if item.icon is defined %}
+                <span class="ax-menu__icon">{{ item.icon|raw }}</span>
+            {% endif %}
+            
+            <span class="ax-menu__text">{{ item.text }}</span>
+            
+            {% if item.children is defined and item.children|length > 0 %}
+                <span class="ax-menu__arrow" aria-hidden="true"></span>
+            {% endif %}
+        </a>
+        
+        {% if item.children is defined and item.children|length > 0 %}
+            <ul class="ax-menu__submenu">
+                {% for child in item.children %}
+                    {{ _self.menuItem(child, level + 1, options) }}
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </li>
+{% endmacro %}
+
+{# Menu list #}
+{% macro menu(items, options = {}) %}
+    {% set menuType = options.type is defined ? options.type : 'horizontal' %}
+    {% set classes = ['ax-menu'] %}
+    
+    {% if menuType %}
+        {% set classes = classes|merge(['ax-menu--' ~ menuType]) %}
+    {% endif %}
+    
+    {% if options.class is defined %}
+        {% set classes = classes|merge([options.class]) %}
+    {% endif %}
+    
+    <nav class="{{ classes|join(' ') }}" aria-label="{{ options.label|default('Main navigation') }}">
+        <ul class="ax-menu__list">
+            {% for item in items %}
+                {{ _self.menuItem(item, 0, options) }}
+            {% endfor %}
+        </ul>
+    </nav>
+{% endmacro %}
+
+{# Breadcrumbs #}
+{% macro breadcrumbs(items, options = {}) %}
+    <nav class="ax-breadcrumbs" aria-label="{{ options.label|default('Breadcrumbs') }}">
+        <ol class="ax-breadcrumbs__list">
+            {# Home link #}
+            <li class="ax-breadcrumbs__item">
+                <a href="/" class="ax-breadcrumbs__link">
+                    {% if options.homeIcon is defined and options.homeIcon %}
+                        {{ options.homeIcon|raw }}
+                    {% else %}
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                    {% endif %}
+                    <span class="ax-visually-hidden">{{ options.homeText|default('Home') }}</span>
+                </a>
+            </li>
+            
+            {# Items #}
+            {% for item in items %}
+                <li class="ax-breadcrumbs__item">
+                    {% if item.link is defined and item.link and not loop.last %}
+                        <a href="{{ item.link }}" class="ax-breadcrumbs__link">{{ item.title }}</a>
+                    {% else %}
+                        <span class="ax-breadcrumbs__current" aria-current="page">{{ item.title }}</span>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ol>
+    </nav>
+{% endmacro %}
+
+{# Pagination #}
+{% macro pagination(currentPage, totalPages, options = {}) %}
+    {% if totalPages <= 1 %}
+        {% return '' %}
+    {% endif %}
+    
+    {% set baseUrl = options.baseUrl is defined ? options.baseUrl : '?' %}
+    {% set pageParam = options.pageParam is defined ? options.pageParam : 'PAGEN_1' %}
+    {% set delta = options.delta is defined ? options.delta : 2 %}
+    
+    <nav class="ax-pagination" aria-label="{{ options.label|default('Pagination') }}">
+        <ul class="ax-pagination__list">
+            {# Previous button #}
+            {% if currentPage > 1 %}
+                <li class="ax-pagination__item">
+                    <a href="{{ baseUrl }}{{ pageParam }}={{ currentPage - 1 }}" class="ax-pagination__link ax-pagination__prev" aria-label="Previous page">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </a>
+                </li>
+            {% endif %}
+            
+            {# First page #}
+            {% if currentPage > delta + 1 %}
+                <li class="ax-pagination__item">
+                    <a href="{{ baseUrl }}{{ pageParam }}=1" class="ax-pagination__link">1</a>
+                </li>
+                
+                {% if currentPage > delta + 2 %}
+                    <li class="ax-pagination__item ax-pagination__item--ellipsis">
+                        <span>...</span>
+                    </li>
+                {% endif %}
+            {% endif %}
+            
+            {# Pages around current #}
+            {% for i in max(1, currentPage - delta)..min(totalPages, currentPage + delta) %}
+                {% if i != 1 and i != totalPages %}
+                    <li class="ax-pagination__item{{ i == currentPage ? ' ax-pagination__item--active' }}">
+                        {% if i == currentPage %}
+                            <span class="ax-pagination__current" aria-current="page">{{ i }}</span>
+                        {% else %}
+                            <a href="{{ baseUrl }}{{ pageParam }}={{ i }}" class="ax-pagination__link">{{ i }}</a>
+                        {% endif %}
+                    </li>
+                {% endif %}
+            {% endfor %}
+            
+            {# Last page #}
+            {% if currentPage < totalPages - delta %}
+                {% if currentPage < totalPages - delta - 1 %}
+                    <li class="ax-pagination__item ax-pagination__item--ellipsis">
+                        <span>...</span>
+                    </li>
+                {% endif %}
+                
+                <li class="ax-pagination__item">
+                    <a href="{{ baseUrl }}{{ pageParam }}={{ totalPages }}" class="ax-pagination__link">{{ totalPages }}</a>
+                </li>
+            {% endif %}
+            
+            {# Next button #}
+            {% if currentPage < totalPages %}
+                <li class="ax-pagination__item">
+                    <a href="{{ baseUrl }}{{ pageParam }}={{ currentPage + 1 }}" class="ax-pagination__link ax-pagination__next" aria-label="Next page">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+{% endmacro %}
+
+{# Tabs #}
+{% macro tabs(tabs, options = {}) %}
+    {% set classes = ['ax-tabs'] %}
+    {% if options.class is defined %}
+        {% set classes = classes|merge([options.class]) %}
+    {% endif %}
+    
+    <div class="{{ classes|join(' ') }}" data-tabs>
+        <div class="ax-tabs__nav" role="tablist">
+            {% for tab in tabs %}
+                <button 
+                    class="ax-tabs__tab{{ tab.active is defined and tab.active ? ' ax-tabs__tab--active' }}"
+                    role="tab"
+                    aria-selected="{{ tab.active is defined and tab.active ? 'true' : 'false' }}"
+                    aria-controls="tab-panel-{{ loop.index }}"
+                    id="tab-{{ loop.index }}"
+                    data-tab-index="{{ loop.index }}"
+                >
+                    {{ tab.label }}
+                    {% if tab.badge is defined %}
+                        <span class="ax-tabs__badge">{{ tab.badge }}</span>
+                    {% endif %}
+                </button>
+            {% endfor %}
+        </div>
+        
+        {% for tab in tabs %}
+            <div 
+                class="ax-tabs__panel{{ tab.active is defined and tab.active ? ' ax-tabs__panel--active' }}"
+                role="tabpanel"
+                aria-labelledby="tab-{{ loop.index }}"
+                id="tab-panel-{{ loop.index }}"
+            >
+                {{ tab.content|raw }}
+            </div>
+        {% endfor %}
+    </div>
+{% endmacro %}
