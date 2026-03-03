@@ -42,4 +42,4 @@ local/cache/
 # Twig cache
 local/cache/twig/
 
-*.md
+_md/*
